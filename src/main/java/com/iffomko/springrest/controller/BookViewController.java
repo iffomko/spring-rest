@@ -1,7 +1,7 @@
 package com.iffomko.springrest.controller;
 
 import com.iffomko.springrest.entity.Book;
-import com.iffomko.springrest.repository.BookRepository;
+import com.iffomko.springrest.service.BookService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -19,11 +19,11 @@ import java.util.List;
 public class BookViewController {
 
     @Autowired
-    private BookRepository bookRepository;
+    private BookService bookService;
 
     @GetMapping("/list")
     public String bookListView(Model model) {
-        List<Book> books = bookRepository.findAll();
+        List<Book> books = bookService.getAllBooks();
         model.addAttribute("books", books);
         model.addAttribute("author", null);
         model.addAttribute("searchTitle", null);
@@ -35,7 +35,7 @@ public class BookViewController {
             @Parameter(description = "Author name to filter by", example = "F. Scott Fitzgerald")
             @RequestParam String author,
             Model model) {
-        List<Book> books = bookRepository.findByAuthor(author);
+        List<Book> books = bookService.getBooksByAuthor(author);
         model.addAttribute("books", books);
         model.addAttribute("author", author);
         model.addAttribute("searchTitle", null);
@@ -47,7 +47,7 @@ public class BookViewController {
             @Parameter(description = "Title text to search for", example = "Great")
             @RequestParam String title,
             Model model) {
-        List<Book> books = bookRepository.findByTitleContainingIgnoreCase(title);
+        List<Book> books = bookService.searchBooks(title);
         model.addAttribute("books", books);
         model.addAttribute("author", null);
         model.addAttribute("searchTitle", title);

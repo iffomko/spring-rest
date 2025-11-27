@@ -6,10 +6,16 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Configuration
 public class DataInitializer {
+
+    @Bean
+    public List<Book> bookContainer() {
+        return new ArrayList<>();
+    }
 
     @Bean
     public CommandLineRunner initData(BookRepository bookRepository, List<Book> bookContainer) {
